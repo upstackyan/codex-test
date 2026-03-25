@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenClaw Desktop</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">OC</div>
+          <div>
+            <p class="brand-kicker">Electron</p>
+            <h1>OpenClaw Desktop</h1>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item is-active" type="button">会话</button>
+        </nav>
+
+        <section class="sidebar-card">
+          <p class="sidebar-card-title">当前会话</p>
+          <strong id="sessionKeyLabel">agent:main:desktop-main</strong>
+          <p class="sidebar-card-text">
+            连接到本地 Gateway 后，会话历史会优先从 OpenClaw 读取。
+          </p>
+        </section>
+
+        <section class="sidebar-card">
+          <p class="sidebar-card-title">连接目标</p>
+          <p class="sidebar-card-text">默认连接本地 OpenClaw Gateway</p>
+          <code>ws://127.0.0.1:18789</code>
+        </section>
+      </aside>
+
+      <main class="content">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">会话</p>
+            <h2>桌面聊天界面</h2>
+            <p class="hero-copy">
+              使用 OpenClaw Gateway 的 `chat.history` 与 `chat.send`，把底层 WebSocket
+              协议包装成真正的对话体验。
+            </p>
+          </div>
+          <div class="status-panel">
+            <span id="statusDot" class="status-dot status-idle"></span>
+            <div>
+              <p class="status-label">连接状态</p>
+              <strong id="connectionStatus">未连接</strong>
+            </div>
+          </div>
+        </header>
+
+        <section class="panel">
+          <div class="panel-head compact">
+            <div>
+              <h3>连接设置</h3>
+              <p>默认端口已预填，可按需填写 token 或 password。</p>
+            </div>
+            <div class="panel-inline-actions">
+              <button id="toggleLogButton" class="ghost-button" type="button">显示协议日志</button>
+            </div>
+          </div>
+
+          <form id="connectForm" class="settings-grid">
+            <label class="field">
+              <span>Gateway URL</span>
+              <input id="gatewayUrl" name="gatewayUrl" type="text" value="ws://127.0.0.1:18789" />
+            </label>
+
+            <label class="field">
+              <span>Token</span>
+              <input id="gatewayToken" name="gatewayToken" type="password" placeholder="如已开启 token 认证，请填写" />
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <input id="gatewayPassword" name="gatewayPassword" type="password" placeholder="如使用 password 模式，请填写" />
+            </label>
+
+            <label class="field">
+              <span>Session Key</span>
+              <input id="sessionKey" name="sessionKey" type="text" value="agent:main:desktop-main" />
+            </label>
+
+            <div class="actions">
+              <button id="connectButton" class="primary-button" type="submit">连接</button>
+              <button id="disconnectButton" class="ghost-button" type="button">断开</button>
+              <button id="newChatButton" class="ghost-button" type="button">新会话</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="workspace chat-layout">
+          <article class="panel conversation-panel">
+            <div class="panel-head compact">
+              <div>
+                <h3>对话</h3>
+                <p id="chatHint">连接后会自动读取历史消息，并在这里流式展示回复。</p>
+              </div>
+              <div class="panel-inline-actions">
+                <button id="refreshHistoryButton" class="ghost-button" type="button">刷新历史</button>
+                <button id="injectNoteButton" class="ghost-button" type="button">插入助手备注</button>
+              </div>
+            </div>
+
+            <div id="messagesPanel" class="messages-panel">
+              <div class="empty-state">
+                <strong>还没有消息</strong>
+                <p>连接 OpenClaw 后发送第一条消息，这里会显示完整会话流。</p>
+              </div>
+            </div>
+
+            <form id="chatForm" class="chat-composer">
+              <textarea
+                id="chatInput"
+                rows="4"
+                spellcheck="true"
+                placeholder="输入要发送给 OpenClaw 的消息，按 Enter 发送，Shift + Enter 换行"
+              ></textarea>
+
+              <div class="composer-footer">
+                <p class="composer-tip">支持 `/new`、`/reset`、`/status` 这类 OpenClaw 独立消息命令。</p>
+                <div class="actions">
+                  <button id="abortButton" class="ghost-button" type="button">停止生成</button>
+                  <button id="sendButton" class="primary-button" type="submit">发送</button>
+                </div>
+              </div>
+            </form>
+          </article>
+
+          <article id="logContainer" class="panel log-container is-hidden">
+            <div class="panel-head">
+              <h3>协议日志</h3>
+              <p>这里保留原始 Gateway 帧，方便你排查协议或认证问题。</p>
+            </div>
+            <div id="logPanel" class="log-panel"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

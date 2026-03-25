@@ -1,0 +1,12 @@
+{
+  "name": "openclaw-electron-chat",
+  "version": "1.0.0",
+  "description": "Electron desktop app with a 会话 page connected to local OpenClaw over WebSocket.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.10.3"
+  }
+}
